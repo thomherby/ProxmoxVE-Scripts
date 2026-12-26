@@ -1,0 +1,15 @@
+{
+  "slug": "archyne",
+  "name": "Archyne",
+  "type": "lxc",
+  "source": "https://github.com/archyne/archyne",
+  "description": "Visual Mermaid diagram editor",
+  "os": "debian",
+  "version": "13",
+  "cpu": 1,
+  "ram": 512,
+  "disk": 4,
+  "unprivileged": true,
+  "port": 443,
+  "protocol": "https"
+}
