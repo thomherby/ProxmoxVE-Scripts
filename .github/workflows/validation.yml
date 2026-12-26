@@ -1,0 +1,33 @@
+name: Validate scripts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan changes for sensitive data
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z $BASE || $BASE =~ ^0+$ ]]; then
+            python3 tests/sensitive.py --history
+          else
+            python3 tests/sensitive.py --history "$BASE"
+          fi
+      - name: Check shell scripts, bundles, metadata and fixtures
+        run: bash tests/check.sh
+      - name: Verify the pinned Community Scripts Core resolver
+        run: |
+          rev=$(sed -n 's/^core_rev=//p' lib/bootstrap.sh)
+          [[ $rev =~ ^[0-9a-f]{40}$ ]] || exit 1
+          dir="$RUNNER_TEMP/community-core"
+          git init -q "$dir"
+          git -C "$dir" fetch -q --depth=1 https://github.com/community-scripts/core.git "$rev"
+          git -C "$dir" checkout -q --detach "$rev"
+          bash tests/core.sh "$dir"

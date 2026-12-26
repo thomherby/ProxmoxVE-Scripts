@@ -1,0 +1,9 @@
+# Development rules
+
+- Write code, comments, documentation, commits and PRs in English. Communicate with the owner in German.
+- This is a public repository. Inspect the full diff and author metadata before pushing. Use the GitHub no-reply identity. Keep secrets, private addresses, homelab inventory and personal data out of files, logs and commits.
+- Start from the latest integrated main. Use one branch and one PR per app. For a new CT use `bash tools/new-app.sh <slug>` on clean main. Resume the existing branch for ongoing work. Use `fix/lxc-<slug>-<topic>` for a fix and `feat/vm-<slug>` for a VM. Never force push. Wait for a live test and explicit owner approval before merging.
+- Read the official app and upgrade instructions, supported platforms, stable releases, integrity data and existing Community Scripts and DevScripts entries. Respect upstream licenses and the pinned Core API. Prefer native unprivileged Debian 13 LXC. Ask before using Docker or changing the target type.
+- Edit src/ct, install and json together. Preserve the app marker, diagnostic opt-out, host-driven updates and the original Core lifecycle. Protect existing data and configuration, verify services and versions and document recovery. VM scripts have their own lifecycle under vm.
+- Add offline tests including failures, wrong targets, repeated updates and rollback. Update README and CHANGELOG. Run `python3 tools/build.py`, `bash tests/check.sh` and the pinned Core resolver test for integration changes. Commit generated ct files. Scan the commit range with `python3 tests/sensitive.py --history <base-sha>` before pushing.
+- Publish with tools/open-pr.sh or equivalent GitHub tools. Verify remote files and CI, provide the branch URL and test command, and distinguish fixtures from live verification. Do not deploy a guest or change a PVE host without authorization and host inspection.

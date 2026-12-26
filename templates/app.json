@@ -1,0 +1,15 @@
+{
+  "slug": "__SLUG__",
+  "name": "APP_TODO",
+  "type": "lxc",
+  "source": "APP_TODO",
+  "description": "APP_TODO",
+  "os": "debian",
+  "version": "13",
+  "cpu": 1,
+  "ram": 512,
+  "disk": 4,
+  "unprivileged": true,
+  "port": 443,
+  "protocol": "https"
+}
