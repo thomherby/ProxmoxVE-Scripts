@@ -12,9 +12,15 @@ Independent Proxmox VE installers using the [Community Scripts Core](https://git
 
 ## Archyne LXC
 
-[Archyne](https://github.com/archyne/archyne) is a browser-based Mermaid editor. This installer serves its static npm build through nginx in an unprivileged Debian 13 container. Estimated defaults are 1 vCPU, 512 MiB RAM and 4 GiB disk.
+[Archyne](https://github.com/archyne/archyne) is a browser-based Mermaid editor. This installer serves its static npm build through nginx in an unprivileged Debian 13 container. The tested resource settings were 1 vCPU, 512 MiB RAM and 4 GiB disk.
 
-**Status** — Local checks passed. Live Proxmox validation is pending. Review the [script](ct/archyne.sh), host capacity, storage and network before running as root. Use a disposable test environment first.
+**Verified on Proxmox VE 9.2.25 (amd64)**
+
+The Advanced Install option created an unprivileged Debian 13 LXC and installed Archyne 2.0.1. The nginx configuration and HTTPS health checks passed. A subsequent update from the Proxmox host verified the running version and skipped reinstallation because 2.0.1 was current.
+
+The upgrade from 2.0.0 to 2.0.1 was tested locally with nginx. Rollback was tested with simulated failures.
+
+Review the [script](ct/archyne.sh), host capacity, storage and network before running as root. Use a disposable test environment first.
 
 ### Install
 
